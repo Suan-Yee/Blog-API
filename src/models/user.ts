@@ -1,4 +1,5 @@
 import { Schema, model } from 'mongoose';
+import bcrypt from 'bcrypt';
 
 export interface IUser {
     username: string;
@@ -78,10 +79,18 @@ const userSchema = new Schema<IUser>(
                 type: String,
                 maxLength: [100, 'Youtube channel url must be less than 100 characters']
             },
-        },
+        }, 
     },{
         timestamps: true,
     }
-)
+);
+
+userSchema.pre('save', async function() {
+    if (!this.isModified('password')) {
+        return;
+    }
+
+    this.password = await bcrypt.hash(this.password, 10);
+});
 
 export default model<IUser>('User', userSchema);
