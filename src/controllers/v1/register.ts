@@ -9,7 +9,7 @@ import { genUserName } from '@/utils/index';
 
 type UserData = Pick<IUser, 'email' | 'password' | 'role'>;
 
-export const register = async (req: Request, res: Response): Promise<void> => {
+const register = async (req: Request, res: Response): Promise<void> => {
     const { email, password, role } = req.body as UserData;
 
     if (role === 'admin' && !config.WHITELIST_ADMINS_MAIL.includes(email)) {
@@ -68,3 +68,4 @@ export const register = async (req: Request, res: Response): Promise<void> => {
     }
 }
 
+export default register;
