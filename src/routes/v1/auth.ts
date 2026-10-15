@@ -4,8 +4,10 @@ import bcrypt from 'bcrypt';
 
 import register from '@/controllers/v1/register';
 import login from '@/controllers/v1/login';
+import logout from '@/controllers/v1/logout';
 import refreshToken from '@/controllers/v1/refresh-token';
 import validationError from '@/middlewares/validationError';
+import authenticate from '@/middlewares/authenticate';
 
 
 import User from '@/models/user';
@@ -92,5 +94,7 @@ router.post('/refresh-token',
     validationError,
     refreshToken
 );
+
+router.post('/logout', authenticate, logout)
 
 export default router;

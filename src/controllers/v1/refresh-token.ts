@@ -3,7 +3,7 @@ import Token from '@/models/token';
 
 import type { Request, Response } from 'express';
 import { Types } from 'mongoose';
-import { verifyAccessToken, verifyRefreshToken, generateAccessToken } from '@/lib/jwt';
+import { verifyRefreshToken, generateAccessToken } from '@/lib/jwt';
 import { logger } from '@/lib/winston';
 
 const refreshToken = async (req: Request, res: Response) => {
@@ -20,9 +20,10 @@ const refreshToken = async (req: Request, res: Response) => {
         }
 
         const jwtPayload = verifyRefreshToken(refreshToken) as {
-            userId: Types.ObjectId;
+            userId: string;
         }
-        const accessToken = generateAccessToken(jwtPayload.userId);
+        const userId = new Types.ObjectId(jwtPayload.userId);
+        const accessToken = generateAccessToken(userId);
 
         res.status(200).json({
             accessToken,
@@ -42,7 +43,7 @@ const refreshToken = async (req: Request, res: Response) => {
             });
             return;
         }
-        
+
         res.status(500).json({
             code: 'ServerError',
             message: 'Internal server error',
