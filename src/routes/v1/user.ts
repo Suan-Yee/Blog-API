@@ -1,9 +1,13 @@
 import { Router } from 'express';
-import { body } from 'express-validator';
+import { body, param } from 'express-validator';
 import authenticate from '@/middlewares/authenticate';
 import authorize from '@/middlewares/authorize';
 import getCurrentUser from '@/controllers/v1/user/get_current_user';
 import updateCurrentUser from '@/controllers/v1/user/update_current_user';
+import deleteCurrentUser from '@/controllers/v1/user/delete_current_user';
+import getAllUser from '@/controllers/v1/user/get_all_user';
+import getUserById from '@/controllers/v1/user/get_user_by_id';
+import deleteUserById from '@/controllers/v1/user/delete_user_by_id';
 import validationError from '@/middlewares/validationError';
 
 const router = Router();
@@ -76,6 +80,34 @@ router.put('/current',
         .withMessage('Social link must be a valid HTTP or HTTPS URL'),
     validationError,
     updateCurrentUser,
+)
+
+router.delete('/current',
+    authenticate,
+    authorize(['admin', 'user']),
+    deleteCurrentUser,
+)
+
+router.get('/',
+    authenticate,
+    authorize(['admin']),
+    getAllUser,
+)
+
+router.get('/:userId',
+    authenticate,
+    authorize(['admin']),
+    param('userId').isMongoId().withMessage('Invalid user ID'),
+    validationError,
+    getUserById,
+)
+
+router.delete('/:userId',
+    authenticate,
+    authorize(['admin']),
+    param('userId').isMongoId().withMessage('Invalid user ID'),
+    validationError,
+    deleteUserById,
 )
 
 export default router;

@@ -13,7 +13,9 @@ const config = {
     JWT_REFRESH_TOKEN: process.env.JWT_REFRESH_TOKEN!,
     ACCESS_TOKEN_EXPIRY: process.env.ACCESS_TOKEN_EXPIRY as ms.StringValue,
     REFRESH_TOKEN_EXPIRY: process.env.REFRESH_TOKEN_EXPIRY as ms.StringValue,
-    WHITELIST_ADMINS_MAIL: ['']
+    WHITELIST_ADMINS_MAIL: [''],
+    DEFAULT_RES_LIMIT: 10,
+    DEFAULT_RES_OFFSET: 0,
 };
 
 export default config;
