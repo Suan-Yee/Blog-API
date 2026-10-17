@@ -11,7 +11,7 @@ export interface IUser {
     socialLinks?: {
         website?: string;
         facebook?: string;
-        instragram?: string;
+        instagram?: string;
         linkedin?: string;
         x?: string;
         youtube?: string;
@@ -55,7 +55,7 @@ const userSchema = new Schema<IUser>(
             maxLength: [20, 'Last name must be less than 20 characters'],
         },
         socialLinks: {
-            websites: {
+            website: {
                 type: String,
                 maxLength: [100, 'Website address must be less than 100 characters']
             },
@@ -63,9 +63,9 @@ const userSchema = new Schema<IUser>(
                 type: String,
                 maxLength: [100, 'Facebook profile url must be less than 100 characters']
             },
-            instragram: {
+            instagram: {
                 type: String,
-                maxLength: [100, 'Instragram profile url must be less than 100 characters']
+                maxLength: [100, 'Instagram profile url must be less than 100 characters']
             },
             linkedin: {
                 type: String,

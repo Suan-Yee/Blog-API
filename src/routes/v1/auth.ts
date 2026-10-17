@@ -2,10 +2,10 @@ import Router from 'express';
 import { body, cookie } from 'express-validator';
 import bcrypt from 'bcrypt';
 
-import register from '@/controllers/v1/register';
-import login from '@/controllers/v1/login';
-import logout from '@/controllers/v1/logout';
-import refreshToken from '@/controllers/v1/refresh-token';
+import register from '@/controllers/v1/auth/register';
+import login from '@/controllers/v1/auth/login';
+import logout from '@/controllers/v1/auth/logout';
+import refreshToken from '@/controllers/v1/auth/refresh-token';
 import validationError from '@/middlewares/validationError';
 import authenticate from '@/middlewares/authenticate';
 
