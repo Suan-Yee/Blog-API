@@ -16,6 +16,9 @@ const config = {
     WHITELIST_ADMINS_MAIL: [''],
     DEFAULT_RES_LIMIT: 10,
     DEFAULT_RES_OFFSET: 0,
+    CLOUDINARY_NAME: process.env.CLOUDINARY_NAME!,
+    CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY!,
+    CLOUDINARY_API_SECRET: process.env.CLOUDINARY_API_SECRET!,
 };
 
 export default config;
