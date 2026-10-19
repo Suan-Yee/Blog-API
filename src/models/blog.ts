@@ -91,4 +91,4 @@ blogSchema.pre('validate', function () {
     }
 });
 
-export default model<IBlog>('blog', blogSchema);
+export default model<IBlog>('Blog', blogSchema);
